@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Edit Student</h2>
+
+    <form method="post">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ student.name }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ student.email }}" required>
+
+        <label>Gender</label>
+        <input type="radio" name="gender" value="Male"
+               {% if student.gender == 'Male' %}checked{% endif %}> Male
+        <input type="radio" name="gender" value="Female"
+               {% if student.gender == 'Female' %}checked{% endif %}> Female
+
+        <label>Course</label>
+        <select name="course">
+            <option value="Python" {% if student.course == 'Python' %}selected{% endif %}>Python</option>
+            <option value="Java" {% if student.course == 'Java' %}selected{% endif %}>Java</option>
+            <option value="Web Development" {% if student.course == 'Web Development' %}selected{% endif %}>Web Development</option>
+        </select>
+
+        <input type="checkbox" name="agree"
+               {% if student.agree %}checked{% endif %}> I agree to terms
+
+        <br><br>
+        <button type="submit">Update</button>
+        <a href="/">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
